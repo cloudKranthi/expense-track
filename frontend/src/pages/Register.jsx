@@ -2,6 +2,7 @@ import { useState, useContext } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import AuthContext from '../context/AuthContext';
 import axios from 'axios';
+import { Container, Row, Col, Form, Button, Card, Alert } from 'react-bootstrap';
 
 const Register = () => {
     const [username, setUsername] = useState('');
@@ -14,7 +15,7 @@ const Register = () => {
     const handleSubmit = async (e) => {
         e.preventDefault();
         try {
-            const { data } = await axios.post('http://localhost:5000/api/auth/register', { username, email, password });
+            const { data } = await axios.post(`${import.meta.env.VITE_API_URL}/auth/register`, { username, email, password });
             login(data);
             navigate('/');
         } catch (err) {
@@ -23,53 +24,63 @@ const Register = () => {
     };
 
     return (
-        <div className="flex items-center justify-center min-h-screen bg-gray-100">
-            <div className="w-full max-w-md p-8 space-y-6 bg-white rounded shadow-md">
-                <h2 className="text-2xl font-bold text-center">Register</h2>
-                {error && <p className="text-red-500 text-center">{error}</p>}
-                <form onSubmit={handleSubmit} className="space-y-4">
-                    <div>
-                        <label className="block text-sm font-medium text-gray-700">Username</label>
-                        <input
-                            type="text"
-                            value={username}
-                            onChange={(e) => setUsername(e.target.value)}
-                            className="w-full px-3 py-2 mt-1 border rounded-md focus:outline-none focus:ring focus:ring-indigo-200"
-                            required
-                        />
-                    </div>
-                    <div>
-                        <label className="block text-sm font-medium text-gray-700">Email</label>
-                        <input
-                            type="email"
-                            value={email}
-                            onChange={(e) => setEmail(e.target.value)}
-                            className="w-full px-3 py-2 mt-1 border rounded-md focus:outline-none focus:ring focus:ring-indigo-200"
-                            required
-                        />
-                    </div>
-                    <div>
-                        <label className="block text-sm font-medium text-gray-700">Password</label>
-                        <input
-                            type="password"
-                            value={password}
-                            onChange={(e) => setPassword(e.target.value)}
-                            className="w-full px-3 py-2 mt-1 border rounded-md focus:outline-none focus:ring focus:ring-indigo-200"
-                            required
-                        />
-                    </div>
-                    <button
-                        type="submit"
-                        className="w-full px-4 py-2 text-white bg-indigo-600 rounded-md hover:bg-indigo-700 focus:outline-none"
-                    >
-                        Register
-                    </button>
-                </form>
-                <p className="text-center text-sm">
-                    Already have an account? <Link to="/login" className="text-indigo-600 hover:underline">Login</Link>
-                </p>
-            </div>
-        </div>
+        <Container fluid className="min-vh-100 d-flex align-items-center justify-content-center">
+            <Row className="w-100 justify-content-center">
+                <Col md={6} lg={4}>
+                    <Card className="premium-card border-0 p-4">
+                        <Card.Body>
+                            <div className="text-center mb-4">
+                                <h2 className="fw-bold mb-1" style={{ color: 'var(--primary-color)' }}>Create Account</h2>
+                                <p className="text-muted">Join us to track your expenses</p>
+                            </div>
+                            {error && <Alert variant="danger" className="py-2">{error}</Alert>}
+                            <Form onSubmit={handleSubmit}>
+                                <Form.Group className="mb-3">
+                                    <Form.Label className="text-muted small fw-bold">USERNAME</Form.Label>
+                                    <Form.Control
+                                        type="text"
+                                        value={username}
+                                        onChange={(e) => setUsername(e.target.value)}
+                                        className="premium-input"
+                                        placeholder="Choose a username"
+                                        required
+                                    />
+                                </Form.Group>
+                                <Form.Group className="mb-3">
+                                    <Form.Label className="text-muted small fw-bold">EMAIL ADDRESS</Form.Label>
+                                    <Form.Control
+                                        type="email"
+                                        value={email}
+                                        onChange={(e) => setEmail(e.target.value)}
+                                        className="premium-input"
+                                        placeholder="name@example.com"
+                                        required
+                                    />
+                                </Form.Group>
+                                <Form.Group className="mb-4">
+                                    <Form.Label className="text-muted small fw-bold">PASSWORD</Form.Label>
+                                    <Form.Control
+                                        type="password"
+                                        value={password}
+                                        onChange={(e) => setPassword(e.target.value)}
+                                        className="premium-input"
+                                        placeholder="••••••••"
+                                        required
+                                    />
+                                </Form.Group>
+                                <Button type="submit" className="premium-btn w-100 mb-3">
+                                    Register
+                                </Button>
+                                <div className="text-center">
+                                    <span className="text-muted">Already have an account? </span>
+                                    <Link to="/login" className="fw-bold text-decoration-none" style={{ color: 'var(--secondary-color)' }}>Login</Link>
+                                </div>
+                            </Form>
+                        </Card.Body>
+                    </Card>
+                </Col>
+            </Row>
+        </Container>
     );
 };
 
