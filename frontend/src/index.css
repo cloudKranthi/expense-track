@@ -125,3 +125,107 @@ body {
   background-color: var(--bg-tertiary) !important;
   color: var(--text-primary) !important;
 }
+
+/* Custom Tabs */
+.custom-tabs .nav-link {
+  color: var(--text-secondary);
+  background-color: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  padding: 12px 24px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.custom-tabs .nav-link:hover {
+  color: var(--primary-color);
+  border-bottom-color: var(--primary-color);
+}
+
+.custom-tabs .nav-link.active {
+  color: var(--primary-color);
+  background-color: transparent;
+  border-bottom-color: var(--primary-color);
+}
+
+/* Budget Progress Bar */
+.budget-progress {
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: var(--bg-tertiary);
+}
+
+.budget-progress .progress-bar {
+  transition: width 0.6s ease;
+}
+
+/* Enhanced Stat Cards */
+.stat-card {
+  background: linear-gradient(135deg, rgba(187, 134, 252, 0.1), rgba(187, 134, 252, 0.05));
+  border: 1px solid rgba(187, 134, 252, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.6);
+}
+
+/* Toast Notifications */
+.toast {
+  backdrop-filter: blur(10px);
+}
+
+.toast-header {
+  background-color: rgba(30, 30, 30, 0.95);
+  color: var(--text-primary);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Alert Styling */
+.alert {
+  border-radius: 8px;
+  border: none;
+}
+
+.alert-warning {
+  background-color: rgba(255, 183, 77, 0.15);
+  color: #ffb74d;
+  border-left: 3px solid #ffb74d;
+}
+
+.alert-danger {
+  background-color: rgba(207, 102, 121, 0.15);
+  color: #cf6679;
+  border-left: 3px solid #cf6679;
+}
+
+/* Form Controls Dark Theme */
+.form-select {
+  background-color: var(--input-bg);
+  border: var(--input-border);
+  color: var(--text-primary);
+  border-radius: 12px;
+}
+
+.form-select:focus {
+  background-color: var(--bg-tertiary);
+  border-color: var(--primary-color);
+  color: var(--text-primary);
+  box-shadow: 0 0 0 2px rgba(187, 134, 252, 0.2);
+}
+
+.form-select option {
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+}
+
+.form-check-input {
+  background-color: var(--input-bg);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.form-check-input:checked {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+}
